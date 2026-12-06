@@ -6,10 +6,8 @@ SCRIPT="$(dirname "$0")/install-agent-skills.sh"
 bash -n "$SCRIPT"
 
 for expected in \
-  'AGENT="${1:-claude-code}"' \
-  'clhbid/agent-context' \
-  'mattpocock/skills' \
-  'npx -y skills add "$package" --global --yes --agent "$AGENT"'; do
+  'https://raw.githubusercontent.com/clhbid/agent-context/main/scripts/install-agent-skills.sh' \
+  'bash -c "$installer" install-agent-skills.sh "$@"'; do
   if ! grep -F -- "$expected" "$SCRIPT" > /dev/null; then
     echo "Missing required installer content: $expected" >&2
     exit 1
